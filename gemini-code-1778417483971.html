@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dein Shop — Exklusives Angebot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ... (Das bestehende Styling aus deinem NexaShop Design bleibt erhalten) ... */
+:root {
+  --bg: #080a0f; --bg2: #0e1118; --accent: #00e5a0; --text: #f0f2f8;
+  --font-head: 'Syne', sans-serif; --font-body: 'DM Sans', sans-serif;
+}
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.main { padding: 32px; max-width: 1000px; margin: 0 auto; }
+.product-focus { background: #111520; border: 1px solid var(--accent); border-radius: 12px; padding: 40px; text-align: center; }
+.btn-buy { background: var(--accent); color: #000; padding: 15px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 20px; }
+.post-card { background: #141820; border-radius: 12px; padding: 20px; margin-top: 20px; border: 1px solid rgba(255,255,255,0.07); }
+</style>
+</head>
+<body>
+
+<main class="main">
+  <div id="loading" style="text-align:center; padding: 50px;">Shop wird geladen...</div>
+
+  <div id="content" style="display:none;">
+    <h1 style="font-family: var(--font-head); margin-bottom: 20px;">Top-Empfehlung des Tages</h1>
+    
+    <div class="product-focus" id="featured-product">
+      </div>
+
+    <h2 style="font-family: var(--font-head); margin-top: 40px;">Social Media Posts</h2>
+    <div id="posts-container">
+      </div>
+  </div>
+</main>
+
+<script>
+// EINSTELLUNGEN - HIER ANPASSEN
+const MEIN_AMAZON_TAG = "DEIN-TAG-21"; // <--- Dein Affiliate Tag hier eintragen!
+
+const SPEZIAL_PRODUKT = {
+    name: "Premium Ergonomischer Bürostuhl",
+    beschreibung: "Der beste Stuhl für lange Arbeitstage. Jetzt mit exklusivem Rabatt sichern!",
+    preis: "199.99",
+    asin: "B0XXXXXXXX", // Ersetze dies durch die echte ASIN des Produkts
+    image: "🛒"
+};
+
+// INITIALISIERUNG
+window.onload = function() {
+    renderProduct();
+    renderPosts();
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('content').style.display = 'block';
+};
+
+function renderProduct() {
+    const link = `https://www.amazon.de/dp/${SPEZIAL_PRODUKT.asin}?tag=${MEIN_AMAZON_TAG}`;
+    const container = document.getElementById('featured-product');
+    container.innerHTML = `
+        <div style="font-size: 50px; margin-bottom: 15px;">${SPEZIAL_PRODUKT.image}</div>
+        <h2 style="font-size: 28px;">${SPEZIAL_PRODUKT.name}</h2>
+        <p style="margin: 15px 0; color: #7a8099;">${SPEZIAL_PRODUKT.beschreibung}</p>
+        <div style="font-size: 24px; color: var(--accent); font-weight: bold;">${SPEZIAL_PRODUKT.preis} €</div>
+        <a href="${link}" target="_blank" class="btn-buy">Auf Amazon ansehen</a>
+    `;
+}
+
+function renderPosts() {
+    const link = `https://www.amazon.de/dp/${SPEZIAL_PRODUKT.asin}?tag=${MEIN_AMAZON_TAG}`;
+    const container = document.getElementById('posts-container');
+    const plattformen = ["TikTok", "Instagram", "Pinterest"];
+    
+    container.innerHTML = plattformen.map(p => `
+        <div class="post-card">
+            <strong style="color: var(--accent)">${p} Post:</strong>
+            <p style="margin: 10px 0; font-size: 14px;">
+                🚨 Deal Alarm! Den ${SPEZIAL_PRODUKT.name} gibt es heute zum Sparpreis. 
+                Perfekt für dein Home-Office! 💻✨
+            </p>
+            <div style="color: #5ea8ff; font-size: 12px; margin-bottom: 10px;">
+                Link zum Produkt: ${link}
+            </div>
+            <div style="color: #3a3f52; font-size: 11px;">#amazonfinds #office #gadgets #deals</div>
+        </div>
+    `).join('');
+}
+</script>
+
+</body>
+</html>
